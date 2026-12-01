@@ -10,6 +10,7 @@ import Lightbox from '@/components/site/Lightbox';
 import BackToTop from '@/components/site/BackToTop';
 import FullMenu from '@/components/site/FullMenu';
 import MenuJsonLd from '@/components/site/MenuJsonLd';
+import GoogleTag from '@/components/site/GoogleTag';
 
 export const revalidate = 60;
 
@@ -37,6 +38,7 @@ export default async function MenuPage() {
   return (
     <>
       <MenuJsonLd menu={menu} />
+      <GoogleTag />
       <Effects />
       <Lightbox />
       <BackToTop />

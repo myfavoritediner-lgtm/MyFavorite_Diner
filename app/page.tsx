@@ -16,6 +16,7 @@ import Footer from '@/components/site/Footer';
 import Lightbox from '@/components/site/Lightbox';
 import BackToTop from '@/components/site/BackToTop';
 import StructuredData from '@/components/site/StructuredData';
+import GoogleTag from '@/components/site/GoogleTag';
 
 // Rebuild the page at most once a minute so menu edits show up quickly.
 //
@@ -37,6 +38,7 @@ export default async function HomePage() {
   return (
     <>
       <StructuredData settings={settings} menu={menu} />
+      <GoogleTag />
 
       <Intro />
       <Effects />
