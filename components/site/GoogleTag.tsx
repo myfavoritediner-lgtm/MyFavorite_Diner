@@ -21,16 +21,18 @@ export const GTM_ID = 'GTM-TTXZ3736';
 export default function GoogleTag() {
   return (
     <>
+      {/* The 'gtm.js' event is what fires GTM's Page View / All Pages
+          triggers; without it the container loads but no tag ever runs.
+          It must be in the dataLayer before gtm.js itself loads. */}
+      <Script id="google-tag-init" strategy="afterInteractive">
+        {`window.dataLayer = window.dataLayer || [];
+window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`}
+      </Script>
       <Script
         id="google-tag"
         strategy="afterInteractive"
         src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
       />
-      <Script id="google-tag-init" strategy="afterInteractive">
-        {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());`}
-      </Script>
     </>
   );
 }
