@@ -16,7 +16,7 @@ import Script from 'next/script';
  * Add a tag in GTM that loads from somewhere else (a Facebook pixel, say)
  * and its host has to be added there as well, or the browser blocks it.
  */
-export const GTM_ID = 'GTM-TTXZ3736';
+export const GTM_ID = 'GTM-KSWH4BLP';
 
 export default function GoogleTag() {
   return (
