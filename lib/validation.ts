@@ -83,6 +83,7 @@ export const SETTING_KEYS: string[] = [
   'email',
   'facebook_url',
   'instagram_url',
+  'grab_url',
   'address_line1',
   'address_line2',
   'hours',
@@ -90,6 +91,28 @@ export const SETTING_KEYS: string[] = [
   'maps_url',
   'max_bookings_per_day',
 ];
+
+/**
+ * A link that is safe to put behind a button: an https address and nothing
+ * else, returned tidied, or null.
+ *
+ * A setting typed into the admin panel ends up as an href on the public
+ * homepage, so `javascript:` or a bare word must never get through. Plain
+ * http is refused too — every ordering app serves https, and a link that
+ * doesn't is almost certainly a typo or a copy of the wrong thing.
+ */
+export function httpsUrl(value: string | null | undefined): string | null {
+  const text = String(value ?? '').trim();
+  if (!text) return null;
+
+  try {
+    const url = new URL(text);
+    if (url.protocol !== 'https:' || !url.hostname.includes('.')) return null;
+    return url.toString();
+  } catch {
+    return null;
+  }
+}
 
 /* ------------------------------------------------------------------ */
 /* the days the diner is shut                                          */

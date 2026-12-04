@@ -39,6 +39,9 @@ export const FALLBACK_SETTINGS: Settings = {
      links — they identify whoever did the sharing, not the page. */
   facebook_url: 'https://www.facebook.com/share/14k2USxexJm/',
   instagram_url: 'https://www.instagram.com/myfav.diner',
+  /* Empty until the diner's Grab link is entered in Admin → Settings;
+     the homepage hides the Order on Grab button while it is. */
+  grab_url: '',
   hours: 'Open every day — add your real opening times',
   /* Weekday numbers, Sunday is 0. Empty means open all week, which is what
      the booking calendar assumes until Settings says otherwise. */

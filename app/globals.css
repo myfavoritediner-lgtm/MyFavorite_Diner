@@ -225,6 +225,11 @@
     box-shadow:none;
   }
   .btn.ghost-dark:hover{background:var(--red);color:#fff;box-shadow:none}
+  /* Grab's own green, so it reads as "the Grab button" before it is read. */
+  .btn.grab{background:#00B14F;color:#fff;
+    box-shadow:0 6px 0 #00873C,0 14px 30px -12px rgba(0,177,79,.7)}
+  .btn.grab:hover{box-shadow:0 9px 0 #00873C,0 20px 40px -14px rgba(0,177,79,.85)}
+  .btn.grab:active{box-shadow:0 2px 0 #00873C}
 
   .hero-where{
     display:flex;align-items:center;gap:9px;margin-top:28px;
@@ -1886,6 +1891,23 @@
       color:var(--red);border-color:var(--red);
     }
     .hero-cta .btn.ghost-dark:hover{background:var(--red);color:#fff}
+    /* Three buttons do not fit across a phone, so Grab takes a row of its
+       own, first, since ordering is what a phone visitor most often came
+       to do. The other two keep sharing the row beneath it. */
+    /* A little more air than the 10px above, now there are two rows. */
+    .hero-cta{flex-wrap:wrap;gap:14px 12px}
+    /* flex-basis 100% with no shrink and no max-width, so the row is always
+       full and the next button has to wrap. With a max-width there was a
+       gap beside it on wider phones, and because .btn has overflow:hidden
+       (so min-width resolves to 0) Browse Menu squeezed into that gap as a
+       sliver instead of wrapping. */
+    .hero-cta .btn.grab{order:-1;flex:0 0 100%;max-width:none}
+    /* Under a full-width Grab button, the two below share its width exactly
+       so the edges line up, and the group stops at a phone-ish width so it
+       doesn't stretch into slabs on a tablet. Without a Grab link none of
+       this applies and the row looks as it always did. */
+    .hero-cta:has(.btn.grab){max-width:440px;margin-left:auto;margin-right:auto}
+    .hero-cta:has(.btn.grab) .btn{max-width:none}
     .booking-form{padding:30px 22px;box-shadow:6px 6px 0 var(--red)}
 
     /* the sign on phones: bulbs tuck inside, form stacks */

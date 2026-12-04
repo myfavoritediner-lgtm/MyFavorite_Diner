@@ -29,6 +29,12 @@ const GROUPS: { title: string; fields: Field[] }[] = [
       { key: 'email', label: 'Email address', placeholder: 'hello@example.com' },
       { key: 'facebook_url', label: 'Facebook page', placeholder: 'https://facebook.com/…' },
       { key: 'instagram_url', label: 'Instagram', placeholder: 'https://instagram.com/…' },
+      {
+        key: 'grab_url',
+        label: 'Grab ordering link',
+        hint: 'Shows an “Order on Grab” button at the top of the homepage. Leave empty to hide it.',
+        placeholder: 'https://food.grab.com/…',
+      },
     ],
   },
   {

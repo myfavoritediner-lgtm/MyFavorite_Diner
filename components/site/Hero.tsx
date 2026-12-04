@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import type { Settings } from '@/lib/types';
+import { httpsUrl } from '@/lib/validation';
 
 /** The dashes-and-stars rule that sits under the headline. */
 function Ornament() {
@@ -24,6 +25,8 @@ export default function Hero({ settings }: { settings: Settings }) {
   const address =
     [settings.address_line1, settings.address_line2].filter(Boolean).join(', ') ||
     'Jomtien Complex, Pattaya, Thailand';
+
+  const grabUrl = httpsUrl(settings.grab_url);
 
   return (
     <section className="hero" id="top">
@@ -69,6 +72,13 @@ export default function Hero({ settings }: { settings: Settings }) {
             <a className="btn" href="#menu">
               Browse Menu
             </a>
+            {/* Only when Admin → Settings has a usable Grab link. Clicks are
+                counted by GA4's outbound-click tracking, so no code here. */}
+            {grabUrl ? (
+              <a className="btn grab" href={grabUrl} target="_blank" rel="noopener noreferrer">
+                Order on Grab
+              </a>
+            ) : null}
             <a className="btn ghost-dark" href="#visit">
               Find Us
             </a>

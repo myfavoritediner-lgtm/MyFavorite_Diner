@@ -30,7 +30,7 @@ import {
   cancellationLineMessage,
   bookingDeletedLineMessage,
 } from '@/lib/line';
-import { EMAIL_RE, SETTING_KEYS } from '@/lib/validation';
+import { EMAIL_RE, SETTING_KEYS, httpsUrl } from '@/lib/validation';
 
 /**
  * Every action in this file starts with `await requireStaff()`.
@@ -768,6 +768,22 @@ export async function saveSettings(formData: FormData) {
   }
   if (!rows.length) {
     return { ok: false, error: 'Nothing to save.' };
+  }
+
+  // The Grab link becomes a button on the homepage. One the button would
+  // refuse to show is refused here instead, so the owner hears about it
+  // rather than wondering why the button never appeared. Empty is fine —
+  // that is how the button is turned off.
+  const grab = rows.find((r) => r.key === 'grab_url');
+  if (grab && grab.value.trim()) {
+    const url = httpsUrl(grab.value);
+    if (!url) {
+      return {
+        ok: false,
+        error: 'The Grab link must be a full web address starting with https://',
+      };
+    }
+    grab.value = url;
   }
 
   const { error } = await supabase
