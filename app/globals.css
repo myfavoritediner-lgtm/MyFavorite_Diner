@@ -230,38 +230,39 @@
     box-shadow:0 6px 0 #00873C,0 14px 30px -12px rgba(0,177,79,.7)}
   .btn.grab:hover{box-shadow:0 9px 0 #00873C,0 20px 40px -14px rgba(0,177,79,.85)}
   .btn.grab:active{box-shadow:0 2px 0 #00873C}
-  /* A Grab rider parked on top of the button, wheels on its flat top edge
-     (clear of the rounded end, where it would hang in the air). It drives
-     in along the top once when the page opens, then idles with a small
-     engine bob, rocking on its wheels. --drive is how far back it starts.
+  /* A Grab rider riding along the top of the button, wheels on its top
+     edge. It fades in at the left end, rides across at a steady pace,
+     fades out over the right end, waits a moment hidden, and goes again.
 
-     The bob and the drive use `transform`; following the button when it
-     lifts on hover or sinks when pressed uses `translate`, a separate
-     property, so the two never fight. */
-  /* --spin is how far the wheels turn on the way in: the drive distance
-     over a wheel's circumference at this size (≈ 74px round at 88px wide),
-     so they roll rather than skid. */
-  .grab-ride{position:relative;display:inline-flex;--drive:-140px;--spin:-680deg}
+     --w is the rider's width, --loop one full lap, --turn one turn of a
+     wheel: a wheel's circumference over the riding speed, so the wheels
+     roll rather than skid. Riding speed is the button's width (less the
+     rider) over 64% of --loop.
+
+     Position uses `left`, the engine bob uses `transform`, and following
+     the button when it lifts on hover or sinks when pressed uses
+     `translate`: three separate properties, so they never fight. */
+  .grab-ride{position:relative;display:inline-flex;--w:88px;--loop:4s;--turn:2.15s}
   .grab-rider{
-    position:absolute;right:30px;bottom:calc(100% - 12px);
+    position:absolute;bottom:calc(100% - 12px);
+    left:calc(100% - var(--w) - 30px);
     display:block;aspect-ratio:633/562;
-    width:88px;z-index:2;pointer-events:none;
+    width:var(--w);z-index:2;pointer-events:none;
     transform-origin:50% 100%;
     filter:drop-shadow(0 4px 3px rgba(27,32,43,.22));
     transition:translate .18s var(--ease);
-    animation:grab-drive 1.2s .6s cubic-bezier(.22,.9,.25,1) both,
-              grab-idle .42s 1.8s ease-in-out infinite alternate;
+    animation:grab-lap var(--loop) .4s linear infinite both,
+              grab-idle .42s ease-in-out infinite alternate;
   }
   /* Headroom for the rider, so the intro's last line never runs into it. */
   .hero-cta:has(.grab-ride){margin-top:40px}
   .grab-ride:has(.btn:hover) .grab-rider{translate:0 -3px}
   .grab-ride:has(.btn:active) .grab-rider{translate:0 3px}
-  @keyframes grab-drive{
-    0%{transform:translateX(var(--drive));opacity:0}
-    20%{opacity:1}
-    /* brakes: noses down a touch past the mark, then settles back */
-    78%{transform:translateX(5px) rotate(2.5deg)}
-    100%{transform:none}
+  @keyframes grab-lap{
+    0%{left:10px;opacity:0}
+    7%{opacity:1}
+    64%{left:calc(100% - var(--w) - 8px);opacity:1}
+    72%,100%{left:calc(100% - var(--w) + 18px);opacity:0}
   }
   @keyframes grab-idle{to{transform:translateY(-1.5px) rotate(-.8deg)}}
   /* The wheels sit under the picture, which has holes where its own were. */
@@ -269,9 +270,10 @@
   .grab-wheels{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
   .grab-wheel-spin{
     transform-box:fill-box;transform-origin:center;
-    animation:grab-spin 1.2s .6s cubic-bezier(.22,.9,.25,1) both;
+    animation:grab-spin var(--turn) linear infinite;
   }
-  @keyframes grab-spin{from{transform:rotate(var(--spin))}to{transform:none}}
+  @keyframes grab-spin{to{transform:rotate(360deg)}}
+  /* Without motion it simply stays parked near the right end. */
   @media (prefers-reduced-motion:reduce){.grab-rider,.grab-wheel-spin{animation:none}}
 
   .hero-where{
@@ -1950,9 +1952,9 @@
     /* The rider's wrapper is the flex item now, so it takes the full row;
        the extra top margin is the room the rider pokes up into, so it
        doesn't sit on the plate in the photo above. */
-    .hero-cta .grab-ride{order:-1;flex:0 0 100%;--drive:-200px;--spin:-1130deg}
+    .hero-cta .grab-ride{order:-1;flex:0 0 100%;--w:76px;--loop:6.6s;--turn:1.03s}
     .hero-cta:has(.grab-ride){margin-top:62px}
-    .grab-rider{width:76px;right:26px;bottom:calc(100% - 10px)}
+    .grab-rider{bottom:calc(100% - 10px)}
     /* Under a full-width Grab button, the two below share its width exactly
        so the edges line up, and the group stops at a phone-ish width so it
        doesn't stretch into slabs on a tablet. Without a Grab link none of
