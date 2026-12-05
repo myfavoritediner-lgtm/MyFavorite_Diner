@@ -1,6 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
+import { PHOTO_VIEW, photoNameOf, track } from '@/lib/analytics';
 
 /**
  * Tiny shared store so any component can open the lightbox
@@ -18,6 +19,10 @@ function emit() {
 export function openLightbox(src: string, caption = '') {
   state = { open: true, src, caption };
   emit();
+  // Every full-size photo, menu and gallery alike, opens through here —
+  // so this one line counts them all. GA4's own page_location says which
+  // page it was on.
+  track(PHOTO_VIEW, { dish_name: photoNameOf(caption) });
 }
 
 /* Not exported: the only way to close is the `close` handed out by

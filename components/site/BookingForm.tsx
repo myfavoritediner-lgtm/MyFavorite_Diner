@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useState, useTransition } from 'react';
+import { useEffect, useRef, useState, useTransition } from 'react';
 import { submitBooking } from '@/app/actions';
+import { BOOKING_STARTED, BOOKING_SUBMITTED, track } from '@/lib/analytics';
 import DatePicker from '@/components/site/DatePicker';
 import {
   BOOKING_TIMES as TIMES,
@@ -44,6 +45,7 @@ export default function BookingForm({
 }) {
   const [done, setDone] = useState(false);
   const [error, setError] = useState('');
+  const started = useRef(false);
   const [pending, startTransition] = useTransition();
 
   /**
@@ -101,9 +103,14 @@ export default function BookingForm({
       .getBoundingClientRect();
     const data = new FormData(form);
 
+    // A bot that fills the honeypot is told "thanks" like everyone else,
+    // so the server's ok alone would count spam as bookings.
+    const human = !data.get(HONEYPOT_FIELD);
+
     startTransition(async () => {
       const res = await submitBooking(data);
       if (res.ok) {
+        if (human) track(BOOKING_SUBMITTED);
         setDone(true);
         confetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
       } else {
@@ -128,7 +135,18 @@ export default function BookingForm({
   }
 
   return (
-    <form className="booking-form" onSubmit={onSubmit} noValidate>
+    <form
+      className="booking-form"
+      onSubmit={onSubmit}
+      // React's onFocus bubbles, so the first field, date or button touched
+      // counts. Once per page: someone tabbing through is still one start.
+      onFocus={() => {
+        if (started.current) return;
+        started.current = true;
+        track(BOOKING_STARTED);
+      }}
+      noValidate
+    >
       {/* Hidden from guests and from screen readers; spam scripts fill in
           every field they find, and anything that fills this one in gets a
           polite "thanks" and is dropped. */}

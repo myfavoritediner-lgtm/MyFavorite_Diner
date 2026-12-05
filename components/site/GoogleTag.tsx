@@ -1,4 +1,5 @@
 import Script from 'next/script';
+import ClickTracking from './ClickTracking';
 
 /**
  * Google Tag Manager container for the diner's analytics.
@@ -16,7 +17,7 @@ import Script from 'next/script';
  * Add a tag in GTM that loads from somewhere else (a Facebook pixel, say)
  * and its host has to be added there as well, or the browser blocks it.
  */
-export const GTM_ID = 'GTM-KSWH4BLP';
+export const GTM_ID = 'GTM-N6KDKQ47';
 
 export default function GoogleTag() {
   return (
@@ -33,6 +34,8 @@ window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`}
         strategy="afterInteractive"
         src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
       />
+      {/* Button and social-link clicks, pushed to the same dataLayer. */}
+      <ClickTracking />
     </>
   );
 }

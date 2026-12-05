@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useTransition } from 'react';
 import { subscribe } from '@/app/actions';
 import { HONEYPOT_FIELD } from '@/lib/validation';
+import { NEWSLETTER_SIGNUP, track } from '@/lib/analytics';
 import DinerArt from '@/components/site/DinerArt';
 
 function Sparkle({ className }: { className: string }) {
@@ -153,10 +154,13 @@ export default function Subscribe() {
                   return;
                 }
                 const fd = new FormData(form);
+                // The honeypot gets an ok too; only a person counts.
+                const human = !fd.get(HONEYPOT_FIELD);
                 setError('');
                 start(async () => {
                   const res = await subscribe(fd);
                   if (res.ok) {
+                    if (human) track(NEWSLETTER_SIGNUP);
                     setDone(true);
                     setOpen(false);
                   } else {
