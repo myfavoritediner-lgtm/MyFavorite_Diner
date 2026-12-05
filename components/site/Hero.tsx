@@ -16,6 +16,41 @@ function Ornament() {
   );
 }
 
+/**
+ * The Grab rider that sits on the "Order on Grab" button.
+ *
+ * The picture (public/grab-rider-body.webp) is the rider and scooter with the
+ * wheels cut out; the wheels are drawn here underneath it, so they can
+ * spin while it drives in. Both share the picture's own 633 × 562 grid,
+ * which is what the wheel centres below are measured in.
+ */
+function GrabRider() {
+  const wheel = (cx: number) => (
+    <g className="grab-wheel" transform={`translate(${cx} 476)`}>
+      <g className="grab-wheel-spin">
+        <circle r="84" fill="#3D2E2C" />
+        <circle r="52" fill="#fff" />
+        <g stroke="#3D2E2C" strokeWidth="7" strokeLinecap="round">
+          {[0, 72, 144, 216, 288].map((a) => (
+            <line key={a} x2="0" y2="-46" transform={`rotate(${a})`} />
+          ))}
+        </g>
+        <circle r="19" fill="#3D2E2C" />
+        <circle r="6" fill="#fff" />
+      </g>
+    </g>
+  );
+  return (
+    <span className="grab-rider" aria-hidden="true">
+      <svg className="grab-wheels" viewBox="0 0 633 562">
+        {wheel(112)}
+        {wheel(548)}
+      </svg>
+      <Image src="/grab-rider-body.webp" alt="" width={320} height={284} priority />
+    </span>
+  );
+}
+
 export default function Hero({ settings }: { settings: Settings }) {
   /* The headline lives here, not in the database. It's the one piece of
      copy that has to sit exactly right against the artwork, so it isn't
@@ -82,15 +117,7 @@ export default function Hero({ settings }: { settings: Settings }) {
                 <a className="btn grab" href={grabUrl} target="_blank" rel="noopener noreferrer">
                   Order on Grab
                 </a>
-                <Image
-                  className="grab-rider"
-                  src="/grab-rider.webp"
-                  alt=""
-                  aria-hidden="true"
-                  width={320}
-                  height={284}
-                  priority
-                />
+                <GrabRider />
               </span>
             ) : null}
             <a className="btn ghost-dark" href="#visit">
