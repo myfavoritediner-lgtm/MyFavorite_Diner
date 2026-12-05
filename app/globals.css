@@ -230,6 +230,37 @@
     box-shadow:0 6px 0 #00873C,0 14px 30px -12px rgba(0,177,79,.7)}
   .btn.grab:hover{box-shadow:0 9px 0 #00873C,0 20px 40px -14px rgba(0,177,79,.85)}
   .btn.grab:active{box-shadow:0 2px 0 #00873C}
+  /* A Grab rider parked on top of the button, wheels on its flat top edge
+     (clear of the rounded end, where it would hang in the air). It drives
+     in along the top once when the page opens, then idles with a small
+     engine bob, rocking on its wheels. --drive is how far back it starts.
+
+     The bob and the drive use `transform`; following the button when it
+     lifts on hover or sinks when pressed uses `translate`, a separate
+     property, so the two never fight. */
+  .grab-ride{position:relative;display:inline-flex;--drive:-140px}
+  .grab-rider{
+    position:absolute;right:20px;bottom:calc(100% - 12px);
+    width:88px;height:auto;z-index:2;pointer-events:none;
+    transform-origin:50% 100%;
+    filter:drop-shadow(0 4px 3px rgba(27,32,43,.22));
+    transition:translate .18s var(--ease);
+    animation:grab-drive 1.2s .6s cubic-bezier(.22,.9,.25,1) both,
+              grab-idle .42s 1.8s ease-in-out infinite alternate;
+  }
+  /* Headroom for the rider, so the intro's last line never runs into it. */
+  .hero-cta:has(.grab-ride){margin-top:40px}
+  .grab-ride:has(.btn:hover) .grab-rider{translate:0 -3px}
+  .grab-ride:has(.btn:active) .grab-rider{translate:0 3px}
+  @keyframes grab-drive{
+    0%{transform:translateX(var(--drive));opacity:0}
+    20%{opacity:1}
+    /* brakes: noses down a touch past the mark, then settles back */
+    78%{transform:translateX(5px) rotate(2.5deg)}
+    100%{transform:none}
+  }
+  @keyframes grab-idle{to{transform:translateY(-1.5px) rotate(-.8deg)}}
+  @media (prefers-reduced-motion:reduce){.grab-rider{animation:none}}
 
   .hero-where{
     display:flex;align-items:center;gap:9px;margin-top:28px;
@@ -1771,6 +1802,8 @@
     .orn{justify-content:center}
     .hero-sub{margin:0 auto 24px}
     .hero-cta{justify-content:center}
+    /* Centred, the intro's last line sits right above the rider. */
+    .hero-cta:has(.grab-ride){margin-top:54px}
     .hero-where{justify-content:center}
   }
   @media (max-width:768px){
@@ -1902,6 +1935,12 @@
        (so min-width resolves to 0) Browse Menu squeezed into that gap as a
        sliver instead of wrapping. */
     .hero-cta .btn.grab{order:-1;flex:0 0 100%;max-width:none}
+    /* The rider's wrapper is the flex item now, so it takes the full row;
+       the extra top margin is the room the rider pokes up into, so it
+       doesn't sit on the plate in the photo above. */
+    .hero-cta .grab-ride{order:-1;flex:0 0 100%;--drive:-200px}
+    .hero-cta:has(.grab-ride){margin-top:62px}
+    .grab-rider{width:76px;right:26px;bottom:calc(100% - 10px)}
     /* Under a full-width Grab button, the two below share its width exactly
        so the edges line up, and the group stops at a phone-ish width so it
        doesn't stretch into slabs on a tablet. Without a Grab link none of

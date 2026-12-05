@@ -73,11 +73,25 @@ export default function Hero({ settings }: { settings: Settings }) {
               Browse Menu
             </a>
             {/* Only when Admin → Settings has a usable Grab link. Clicks are
-                counted by GA4's outbound-click tracking, so no code here. */}
+                counted by ClickTracking like every other .btn.
+                The rider sits outside the link, on top of it: .btn clips its
+                children (overflow:hidden, for the gloss), and the picture
+                says nothing the label doesn't, so screen readers skip it. */}
             {grabUrl ? (
-              <a className="btn grab" href={grabUrl} target="_blank" rel="noopener noreferrer">
-                Order on Grab
-              </a>
+              <span className="grab-ride">
+                <a className="btn grab" href={grabUrl} target="_blank" rel="noopener noreferrer">
+                  Order on Grab
+                </a>
+                <Image
+                  className="grab-rider"
+                  src="/grab-rider.webp"
+                  alt=""
+                  aria-hidden="true"
+                  width={320}
+                  height={284}
+                  priority
+                />
+              </span>
             ) : null}
             <a className="btn ghost-dark" href="#visit">
               Find Us
